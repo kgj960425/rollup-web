@@ -1,0 +1,196 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   디자인 토큰
+   상세: docs/ui/design-system.md
+   ========================================================================== */
+
+@layer base {
+  /* ---------- 라이트 모드 (기본) ---------- */
+  :root,
+  [data-theme="light"] {
+    /* 배경 */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f7f7f5;
+    --bg-tertiary: #efefed;
+    --bg-elevated: #ffffff;
+
+    /* 테두리 */
+    --border-default: #e3e2e0;
+    --border-subtle: #ededec;
+
+    /* 텍스트 */
+    --text-primary: #37352f;
+    --text-secondary: #787774;
+    --text-tertiary: #9b9a97;
+    --text-disabled: #c3c2c0;
+
+    /* 액센트 */
+    --accent: #4f46e5;
+    --accent-hover: #4338ca;
+    --accent-text: #ffffff;
+
+    /* 시멘틱 */
+    --success: #16a34a;
+    --danger: #dc2626;
+    --warning: #d97706;
+    --info: #2563eb;
+
+    /* 그림자 */
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.10);
+
+    /* 게임 컬러 (테마 무관) */
+    --gem-diamond: #ffffff;
+    --gem-sapphire: #2563eb;
+    --gem-emerald: #16a34a;
+    --gem-ruby: #dc2626;
+    --gem-onyx: #1f2937;
+    --gem-gold: #f59e0b;
+    --gem-pearl: #fbbf24;
+
+    --suit-black: #1f2937;
+    --suit-red: #dc2626;
+    --suit-yellow: #eab308;
+    --suit-green: #16a34a;
+
+    --dice-bg: #ffffff;
+    --dice-border: #1f2937;
+    --dice-pip: #1f2937;
+
+    --rank-gold: #f59e0b;
+    --rank-silver: #94a3b8;
+    --rank-bronze: #b45309;
+
+    /* shimmer */
+    --shimmer-base: #efefed;
+    --shimmer-highlight: #f7f7f5;
+  }
+
+  /* ---------- 다크 모드 ---------- */
+  [data-theme="dark"] {
+    --bg-primary: #1a1a1a;
+    --bg-secondary: #232323;
+    --bg-tertiary: #2d2d2d;
+    --bg-elevated: #2a2a2a;
+
+    --border-default: #3a3a3a;
+    --border-subtle: #2e2e2e;
+
+    --text-primary: #e8e8e8;
+    --text-secondary: #a3a3a3;
+    --text-tertiary: #737373;
+    --text-disabled: #525252;
+
+    --accent: #6366f1;
+    --accent-hover: #818cf8;
+    --accent-text: #ffffff;
+
+    --success: #22c55e;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --info: #3b82f6;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
+
+    --suit-black: #6b7280;
+    --gem-onyx: #4b5563;
+    --dice-bg: #2a2a2a;
+    --dice-border: #e8e8e8;
+    --dice-pip: #e8e8e8;
+
+    --shimmer-base: #2d2d2d;
+    --shimmer-highlight: #3a3a3a;
+  }
+
+  /* ---------- 폰트 패밀리 (시스템 폰트, 둥근 우선) ---------- */
+  :root {
+    --font-sans:
+      'Apple SD Gothic Neo',
+      'Segoe UI Variable',
+      'Segoe UI',
+      'Malgun Gothic',
+      'Helvetica Neue',
+      -apple-system,
+      BlinkMacSystemFont,
+      system-ui,
+      sans-serif;
+
+    --font-mono:
+      'SF Mono',
+      'Consolas',
+      'Liberation Mono',
+      Menlo,
+      monospace;
+  }
+
+  /* ---------- 폰트 크기 (사용자 설정) ---------- */
+  :root {
+    --font-size-base: 16px;
+  }
+
+  [data-font-size="small"] { --font-size-base: 14px; }
+  [data-font-size="medium"] { --font-size-base: 16px; }
+  [data-font-size="large"] { --font-size-base: 18px; }
+
+  /* ---------- 베이스 ---------- */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: var(--font-size-base);
+  }
+
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* 모션 줄이기 설정 존중 */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer utilities {
+  /* Skeleton shimmer 효과 */
+  .skeleton-shimmer {
+    background-image: linear-gradient(
+      90deg,
+      var(--shimmer-base) 0%,
+      var(--shimmer-highlight) 50%,
+      var(--shimmer-base) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+}
